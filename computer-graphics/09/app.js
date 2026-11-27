@@ -194,19 +194,7 @@ function drawScene() {
   M = multiply4(M, rotationX(rx));
   M = multiply4(M, scaling3D(scale, scale, scale));
 
-    const geom = {
-      vertices: [
-        // Розовый (ближе, z=2)
-        { x: -3, y: -3, z: 2 }, { x: 3, y: -3, z: 2 }, { x: 0, y: 3, z: 2 },
-        // Зеленый (дальше, z=5) - сдвинут вправо, чтобы пересечься с розовым
-        { x: 0, y: -3, z: 5 }, { x: 6, y: -3, z: 5 }, { x: 3, y: 3, z: 5 }
-      ],
-      triangles: [
-        [3, 4, 5]  // Зеленый (t=1)
-        [0, 1, 2], // Розовый (t=0)
-      ],
-      edges: []
-    };
+  const geom = MODELS[modelType];
   const transformed = geom.vertices.map(v => transform3D(M, v));
 
   // === РЕЖИМ КАРКАСА ===
@@ -283,9 +271,7 @@ function drawScene() {
       });
 
       // Выбираем цвет (четные треугольники - цвет 1, нечетные - цвет 2)
-      let color;
-      if (t === 0) color = [255, 0, 255]; // Розовый
-      else color = [0, 255, 0];           // Зеленый
+      const color = (t % 2 === 0) ? color1 : color2;
       rasterTriangle(projected[0], projected[1], projected[2], color, perspective);
     }
   }
