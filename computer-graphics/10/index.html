@@ -45,6 +45,8 @@
   <div class="controls">
     <fieldset>
       <legend>Освещение</legend>
+      <label>Цвет 1: <input type="color" id="color1" value="#e6194b"></label>
+      <label>Цвет 2: <input type="color" id="color2" value="#3cb44b"></label>
       <label>Режим закраски:
         <select id="shade-mode">
           <option value="flat">Flat (Плоская)</option>
@@ -70,7 +72,6 @@
 
   <div class="columns">
     <div>
-      <!-- ВОЗВРАЩЕН CANVAS -->
       <canvas id="canvas" width="600" height="600"></canvas>
       <div id="diagnostics">
         Треугольников: <span id="tri-count">0</span> | 
@@ -84,7 +85,6 @@
     </div>
     
     <div>
-      <!-- ВОЗВРАЩЕНЫ ТАБЛИЦЫ ИЗ ЛР9 -->
       <h2>Матрица модели 4×4</h2>
       <div id="matrix-display"></div>
       
