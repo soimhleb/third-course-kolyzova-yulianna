@@ -329,7 +329,7 @@ function drawScene() {
     const [i1, i2, i3] = geom.triangles[0];
     const n = faceNormal(transformed[i1], transformed[i2], transformed[i3]);
     const nn = normalize(lightDir);
-    const nDotL = n ? Math.max(0, dot(n, nn)) : 0;
+    const nDotL = (n && nn) ? Math.max(0, dot(n, nn)) : 0;
     const I = n ? lambert(n, lightDir, ambient, strength) : ambient;
     const rgb = shadeColor(color1, I);
     
@@ -376,10 +376,16 @@ function updateUI(vOrig, vTrans, projType, focal, M) {
 function animate(timestamp) {
   if (lastTime !== 0 && playing) {
     const dt = (timestamp - lastTime) / 1000;
-    angleY += 30 * dt; // 30 градусов в секунду
+    angleY += 30 * dt;
   }
   lastTime = timestamp;
-  drawScene();
+  
+  try {
+    drawScene(); // Пытаемся нарисовать
+  } catch (e) {
+    console.error("Ошибка при отрисовке кадра:", e);
+  }
+  
   requestAnimationFrame(animate);
 }
 
