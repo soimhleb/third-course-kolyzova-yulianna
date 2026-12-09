@@ -67,10 +67,12 @@
 ## 5. Скриншоты
 ### Flat Shading
 <img width="997" height="737" alt="изображение" src="https://github.com/user-attachments/assets/8d76faf1-05f0-42b9-b923-64d38b3b3c75" />
+
 *На кубе четко видны отдельные грани, переходы цвета резкие.*
 
 ### Gouraud Shading (Сглаженные нормали)
 <img width="1001" height="733" alt="изображение" src="https://github.com/user-attachments/assets/c7a979ef-5545-4feb-a68f-5381b5957807" />
+
 *Цвет плавно перетекает от грани к грани, создавая эффект гладкой поверхности.*
 
 ## 6. Таблица результатов тестирования
